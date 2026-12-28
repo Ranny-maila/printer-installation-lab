@@ -499,3 +499,11 @@ body{margin:0;overflow:hidden}
 .ai-chat-compose button:disabled{opacity:.45;cursor:not-allowed}
 .ai-chat-note{padding:0 12px 9px;text-align:center;background:#fff;color:#8294a1;font-size:9px}
 @media(max-width:680px){.printerlab-ai{right:14px;bottom:14px}.ai-launcher{width:52px;height:52px}.ai-chat-panel{right:-4px;bottom:64px;width:calc(100vw - 20px);height:min(68dvh,590px);min-height:340px;border-radius:14px}.ai-chat-messages{padding:12px}.ai-message>div{font-size:12px}}
+
+
+/* Keep WhatsApp and AI as two independent floating actions */
+.printerlab-ai{display:flex;align-items:center;gap:12px}
+.whatsapp-launcher{width:52px;height:52px;flex:0 0 52px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#20c66b;color:#fff;text-decoration:none;box-shadow:0 8px 22px #0b392b38;transition:transform .18s,filter .18s}
+.whatsapp-launcher:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.ai-launcher{flex:0 0 56px}
+@media(max-width:680px){.printerlab-ai{right:14px;bottom:14px;gap:10px}.whatsapp-launcher{width:48px;height:48px;flex-basis:48px}.ai-launcher{width:52px;height:52px;flex-basis:52px}}
