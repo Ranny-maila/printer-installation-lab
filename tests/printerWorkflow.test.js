@@ -30,3 +30,16 @@ test("checklist reports missing printer setup steps without throwing", () => {
   assert.equal(checks.length, 10);
   assert.ok(checks.every(([, passed]) => passed === false));
 });
+
+import { isConnectionReady } from "../src/utils/printerWorkflow.js";
+
+test("network connection requires supported method, network link and printer power", () => {
+  assert.equal(isConnectionReady({ method: "wifi", modelConnections: ["usb", "wifi"], networkConnected: true, powered: false }), false);
+  assert.equal(isConnectionReady({ method: "wifi", modelConnections: ["usb", "wifi"], networkConnected: true, powered: true }), true);
+  assert.equal(isConnectionReady({ method: "ethernet", modelConnections: ["usb"], networkConnected: true, powered: true }), false);
+});
+
+test("USB connection depends on the physical cable and model support, not printer power", () => {
+  assert.equal(isConnectionReady({ method: "usb", modelConnections: ["usb"], usbConnected: true, powered: false }), true);
+  assert.equal(isConnectionReady({ method: "usb", modelConnections: ["wifi"], usbConnected: true, powered: true }), false);
+});
