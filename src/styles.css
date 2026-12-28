@@ -100,3 +100,42 @@
 .terminal-panel .sim-panel-title h3{color:#dbe7f0}
 @media(max-width:1100px){.sim-right{grid-template-columns:1fr}.sim-right .status-panel{display:none}.sim-left{grid-template-columns:1fr 1fr}.sim-left>.sim-panel:last-child{grid-column:1/-1}.topology-canvas{height:520px}}
 @media(max-width:680px){.sim-main{padding:10px 8px}.lab-toolbar{overflow-x:auto}.lab-tool-group{flex-wrap:nowrap;min-width:max-content}.sim-right .config-form{grid-template-columns:1fr 1fr}.sim-right .config-form>.hardware-lab{grid-template-columns:1fr}.sim-left{grid-template-columns:1fr}.sim-left>.sim-panel:last-child{grid-column:auto}.sim-left .catalog-item{width:calc(33.333% - 5px)}.topology-canvas{height:480px}.sim-header h1{font-size:17px}}
+
+/* Device configuration opens as a Packet Tracer-style device window */
+.sim-right .config-panel:has(.no-selection){display:none}
+.sim-right:has(.config-form)::before{content:"";position:fixed;inset:0;background:rgba(5,13,24,.58);backdrop-filter:blur(2px);z-index:90}
+.sim-right:has(.config-form) .config-panel{position:fixed;z-index:91;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100vw - 42px));max-height:min(88vh,900px);overflow:auto;background:#f4f7fa;color:#1b3044;border:1px solid #9aabba;border-radius:10px;box-shadow:0 24px 80px #02091480;padding:0}
+.device-window-title{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0;padding:13px 17px;background:#e5ebf1;border-bottom:1px solid #c5d0da}
+.device-window-title>div>span{color:#60778c;font-size:8px;letter-spacing:1.2px}
+.device-window-title h3{color:#1d3448;font-size:15px;margin-top:3px}
+.device-window-close{width:30px;height:28px;border:1px solid #bdc9d3;border-radius:5px;background:#f9fbfd;color:#344b60;font-size:21px;line-height:1;cursor:pointer}
+.device-window-close:hover{background:#fce8e7;border-color:#d6a5a1;color:#a33d38}
+.device-tabs{display:flex;gap:4px;padding:8px 15px 0;background:#edf2f6;border-bottom:1px solid #c9d3dc}
+.device-tabs span{padding:9px 14px;color:#62788c;font-size:9px;font-weight:700;border:1px solid transparent;border-bottom:0;border-radius:5px 5px 0 0}
+.device-tabs span.active{background:#fff;color:#167e82;border-color:#c8d2db;position:relative;top:1px}
+.sim-right:has(.config-form) .config-form{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;background:#fff}
+.sim-right:has(.config-form) .config-form>.port-heading{grid-column:1/-1;color:#5e7488;border-bottom:1px solid #dce3e9;padding:5px 0 7px;font-size:8px;letter-spacing:1.1px}
+.sim-right:has(.config-form) .config-form>label{color:#42596e;font-size:9px}
+.sim-right:has(.config-form) .config-form input:not([type=checkbox]),.sim-right:has(.config-form) .config-form select{background:#fff;color:#20384c;border:1px solid #c4d0da;padding:10px}
+.sim-right:has(.config-form) .port-button{background:#f6f9fb;border:1px solid #cbd6df;color:#2d465c}
+.sim-right:has(.config-form) .port-button small{color:#72869a}
+.sim-right:has(.config-form) .port-button.used{background:#e5f4ef;border-color:#9acdbb}
+.sim-right:has(.config-form) .hardware-lab{grid-column:1/-1;display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,1.15fr);gap:12px;background:#f3f6f8;border:1px solid #d3dce4;padding:10px}
+.sim-right:has(.config-form) .hardware-illustration{min-height:180px}
+.sim-right:has(.config-form) .hardware-actions{grid-template-columns:1fr 1fr;align-content:center}
+.sim-right:has(.config-form) .hardware-step{background:#fff;border-color:#d4dde5}
+.sim-right:has(.config-form) .hardware-step b{color:#29445a}
+.sim-right:has(.config-form) .hardware-step small{color:#71859a}
+.sim-right:has(.config-form) .hardware-step button{background:#e8f1f5;color:#26536a;border-color:#bfd0dc}
+.sim-right:has(.config-form) .device-power-control{padding:11px;border:1px solid #cbd6df;background:#f5f8fa;border-radius:7px;display:grid;gap:8px}
+.device-power-control>span{font-size:8px;font-weight:800;letter-spacing:1.1px;color:#657b8e}
+.device-power-control>div{display:flex;gap:8px}
+.device-power-control button{flex:1;padding:10px;border:1px solid #c3ced8;border-radius:6px;background:#fff;color:#4b6175;font-size:9px;font-weight:700;cursor:pointer}
+.device-power-control button.power-active{background:#e1f4ed;border-color:#62b99a;color:#167652}
+.device-power-control button.power-off-active{background:#fae9e7;border-color:#d99b95;color:#a63e36}
+.device-power-control button:disabled{opacity:.55;cursor:not-allowed}
+.device-power-control small{font-size:8px;color:#6c8194}
+.sim-right:has(.config-form) .setup-button{padding:11px;color:#fff}
+.sim-right:has(.config-form) .setup-button.secondary{background:#edf3f7;color:#31546c;border-color:#c6d3dd}
+.sim-right:has(.config-form) .delete-device{grid-column:1/-1;color:#a64b45;border-color:#e2c5c2;background:#fff7f6}
+@media(max-width:680px){.sim-right:has(.config-form) .config-panel{width:calc(100vw - 18px);max-height:92vh}.sim-right:has(.config-form) .config-form{grid-template-columns:1fr;padding:11px}.sim-right:has(.config-form) .hardware-lab{grid-template-columns:1fr}.sim-right:has(.config-form) .hardware-illustration{min-height:135px}.device-tabs span{padding:8px 9px;font-size:8px}}
