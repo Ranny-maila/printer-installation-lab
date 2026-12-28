@@ -2,6 +2,13 @@ export function canDetectPrinter({ driverInstalled, connectionReady, powered }) 
   return Boolean(driverInstalled && connectionReady && powered);
 }
 
+export function isConnectionReady({ method, modelConnections = ["usb"], usbConnected = false, networkConnected = false, powered = false }) {
+  if (!modelConnections.includes(method)) return false;
+  if (method === "usb") return Boolean(usbConnected);
+  if (method === "wifi" || method === "ethernet") return Boolean(networkConnected && powered);
+  return false;
+}
+
 export function getInstallationChecks({ pc, printer, connectionReady }) {
   return [
     ["Computer added", Boolean(pc)],
