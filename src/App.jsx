@@ -17,10 +17,7 @@ const DEFAULTS = {
 };
 const ICONS={pc:Monitor,printer:Printer,switch:Network,router:Wifi,power:Plug};
 const CABLES=[{id:"ethernet",label:"Copper straight-through",hint:"PC / printer ↔ switch / router",color:"#e5b54f"},{id:"usb",label:"USB printer cable",hint:"PC ↔ printer",color:"#4c9be8"},{id:"power",label:"Power cable",hint:"Outlet ↔ device",color:"#d47ee8"}];
-const initialDevices=[
- {id:"pc-1",type:"pc",name:"PC0",x:145,y:135,...DEFAULTS.pc},
- {id:"printer-1",type:"printer",name:"Printer0",x:500,y:135,...DEFAULTS.printer},
-];
+const initialDevices=[];
 const initialLinks=[];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const ipNum=ip=>ip.split(".").reduce((a,n)=>(a<<8)+Number(n),0)>>>0;
