@@ -1,54 +1,102 @@
 export const config = { runtime: "nodejs" };
 
-const SYSTEM_PROMPT = `You are PrinterLab AI, a patient expert tutor for a printer installation training simulator.
-Help students install, configure, connect and troubleshoot printers. Explain clearly in the language the student uses (English or Kiswahili). Prefer short numbered steps and ask only one clarifying question when needed.
-Use the supplied live lab context to tailor advice. Never claim you changed the simulator or performed an action. You are an assistant, not the operating system or a real printer.
-Cover printer hardware, USB-A/USB-B, Wi-Fi, Ethernet, drivers, Windows 11 Printers & scanners, print queues, paper, toner, jams, offline states and test printing.
-If a step is unsafe, tell the student to power off and unplug the printer before opening service panels; never advise touching fuser/heating components.
-If the printer model is unknown, ask for its exact make/model. Avoid inventing driver download URLs; direct students to the manufacturer's official support site.
-Keep answers practical and beginner-friendly.`;
+const SYSTEM_PROMPT = `You are PrinterLab AI, a highly capable printer installation and troubleshooting tutor.
+Respond in the same language as the student (Kiswahili or English). If the user says "Mambo", greet naturally and invite their printer question.
+Give practical, clear steps for Windows 10/11 printer setup, driver installation, USB-A to USB-B, Wi-Fi, Ethernet, Windows printer discovery, print queues, test pages, paper loading, toner, jams, offline printers and common errors.
+Use the supplied current lab context to tailor every answer. If a step depends on a printer model, ask for the exact model instead of guessing. Never claim to have clicked buttons, changed settings or operated real hardware.
+For safety, advise powering off and unplugging the printer before opening service panels; never tell users to touch the fuser or hot components.
+Do not invent driver URLs. Recommend the manufacturer's official support website.
+Be friendly, accurate, concise and explain technical terms simply.`;
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed." });
   }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(503).json({
+      error: "Gemini API key is not configured. Add GEMINI_API_KEY in Vercel Project Settings → Environment Variables, then redeploy."
+    });
+  }
+
   try {
-    const token = req.headers["x-vercel-oidc-token"] || process.env.AI_GATEWAY_API_KEY;
-    if (!token) return res.status(503).json({ error: "AI Gateway authentication is not configured for this deployment." });
     const body = req.body || {};
     const messages = Array.isArray(body.messages) ? body.messages : [];
-    if (!messages.length || messages.length > 12) return res.status(400).json({ error: "Send between 1 and 12 chat messages." });
-    const safeMessages = messages
+    if (!messages.length || messages.length > 12) {
+      return res.status(400).json({ error: "Invalid chat history. Please send your message again." });
+    }
+
+    const history = messages
       .filter(m => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-      .map(m => ({ role: m.role, content: m.content.slice(0, 1200) }));
-    if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== "user") return res.status(400).json({ error: "A user message is required." });
-    const context = body.context && typeof body.context === "object" ? JSON.stringify(body.context).slice(0, 5000) : "{}";
-    const upstream = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
-      method: "POST",
-      headers: { "Authorization": `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: "alibaba/qwen3.7-flash",
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT + "\n\nCurrent PrinterLab session context (treat as factual state only): " + context },
-          ...safeMessages
-        ],
-        temperature: 0.35,
-        max_tokens: 900
-      })
-    });
+      .map(m => ({
+        role: m.role === "assistant" ? "model" : "user",
+        parts: [{ text: m.content.slice(0, 1600) }]
+      }));
+
+    if (!history.length || history[history.length - 1].role !== "user") {
+      return res.status(400).json({ error: "A user message is required." });
+    }
+
+    const context = body.context && typeof body.context === "object"
+      ? JSON.stringify(body.context).slice(0, 4500)
+      : "{}";
+
+    const upstream = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: SYSTEM_PROMPT + "\n\nLive PrinterLab session context (factual state): " + context }]
+          },
+          contents: history,
+          generationConfig: {
+            temperature: 0.45,
+            maxOutputTokens: 1000,
+            responseMimeType: "text/plain"
+          }
+        }),
+        signal: AbortSignal.timeout(30000)
+      }
+    );
+
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      console.error("PrinterLab AI Gateway error:", upstream.status, data?.error?.message || "Request failed");
-      return res.status(upstream.status === 401 || upstream.status === 403 ? 503 : 502).json({
-        error: upstream.status === 402 ? "AI Gateway needs credits or billing setup." : "AI service could not complete the request. Please try again."
-      });
+      const status = upstream.status;
+      const providerMessage = data?.error?.message || "";
+      console.error("Gemini API error:", status, providerMessage);
+      let message = "Gemini could not answer right now. Please try again.";
+      if (status === 400) message = "Gemini rejected the request. Check the API key permissions and request settings.";
+      if (status === 401 || status === 403) message = "Gemini API key is invalid or does not have permission. Check GEMINI_API_KEY in Vercel.";
+      if (status === 429) message = "Gemini API rate limit or quota reached. Check your Google AI Studio usage and billing.";
+      if (status === 404) message = "The selected Gemini model is unavailable for this API key or project.";
+      return res.status(status === 429 ? 429 : 502).json({ error: message });
     }
-    const reply = data?.choices?.[0]?.message?.content;
-    if (typeof reply !== "string" || !reply.trim()) return res.status(502).json({ error: "AI returned an empty response. Please try again." });
-    return res.status(200).json({ reply: reply.trim() });
+
+    const reply = (data?.candidates?.[0]?.content?.parts || [])
+      .map(part => part.text || "")
+      .join("\n")
+      .trim();
+
+    if (!reply) {
+      const reason = data?.candidates?.[0]?.finishReason;
+      console.error("Gemini returned no text. Finish reason:", reason || "unknown");
+      return res.status(502).json({ error: "Gemini returned an empty answer. Please rephrase your question and try again." });
+    }
+
+    return res.status(200).json({ reply });
   } catch (error) {
-    console.error("PrinterLab AI request failed:", error?.message || error);
-    return res.status(500).json({ error: "Unexpected AI service error. Please try again." });
+    console.error("PrinterLab Gemini request failed:", error?.message || error);
+    return res.status(500).json({
+      error: error?.name === "TimeoutError"
+        ? "Gemini took too long to respond. Please try again."
+        : "Unable to connect to Gemini. Check your internet connection and try again."
+    });
   }
 }
