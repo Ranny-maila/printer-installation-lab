@@ -429,3 +429,41 @@ body{margin:0;overflow:hidden}
 .hardware-step button:not(:disabled){cursor:pointer}
 .hardware-step button:disabled{opacity:.42;cursor:not-allowed}
 .rotate-hint{background:#ffffffd9;border:1px solid #d3dfe7;border-radius:5px;padding:5px 8px}
+
+
+/* Refined international product styling */
+:root{--lab-ink:#142b3d;--lab-muted:#617487;--lab-teal:#087f8c;--lab-line:#dce5eb}
+.sim-app{background:linear-gradient(145deg,#f4f7f9,#edf3f6 55%,#f8fafb);color:var(--lab-ink)}
+.sim-main{max-width:1680px;margin:0 auto;padding:22px clamp(12px,2vw,30px) 18px}
+.sim-header{padding:18px 22px;border:1px solid #dbe5eb;border-radius:16px;background:linear-gradient(110deg,#fff,#f8fbfc 62%,#eaf4f5);box-shadow:0 8px 28px #19384b0b}
+.sim-header h1{font-size:clamp(22px,2.2vw,32px);letter-spacing:-.8px;color:#142d40}
+.sim-overline{font-weight:800;letter-spacing:1.5px;color:#07818b}
+.sim-running{border:1px solid #b9e4d5;background:#effaf5;color:#176b50;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:750}
+.lab-toolbar{margin-top:13px;border:1px solid #dce5eb;border-radius:13px;background:#fff;box-shadow:0 5px 20px #19384b08;padding:10px 13px}
+.lab-toolbar button{border-radius:8px;transition:background .18s,border-color .18s,transform .18s}
+.lab-toolbar button:hover{background:#eaf5f5;border-color:#b9d9dc;transform:translateY(-1px)}
+.lab-toolbar button.selected{background:#e1f3f2;border-color:#71b9ba;color:#075e69}
+.mission-strip{margin-top:14px;border:1px solid #d7e5e9;border-radius:15px;background:linear-gradient(105deg,#eaf5f5,#f8fbfc 65%,#fff);box-shadow:0 6px 22px #19384b08}
+.mission-strip h2{color:#17374a;letter-spacing:-.35px}
+.sim-panel{border:1px solid #dce5eb;border-radius:13px;box-shadow:0 5px 18px #1b34450a;background:#fff}
+.sim-panel-title h3,.topology-toolbar h3{color:#18384c;letter-spacing:-.2px}
+.topology-panel{overflow:hidden}.topology-toolbar{background:linear-gradient(90deg,#fff,#f4f9fa);border-bottom:1px solid #e3ebef}
+.topology-canvas{background-color:#fbfcfd;background-image:radial-gradient(#cbd8df .8px,transparent .8px);background-size:19px 19px}
+.canvas-watermark{color:#dbe5e9;font-weight:800;letter-spacing:2px}
+.device-node{border:1px solid #cbd9e1;border-radius:12px;background:linear-gradient(145deg,#fff,#f2f7f9);box-shadow:0 8px 20px #17384b18;transition:box-shadow .18s,border-color .18s,transform .18s}
+.device-node:hover{transform:translateY(-2px);box-shadow:0 12px 24px #17384b22}
+.device-node.selected{border-color:#0a8992;box-shadow:0 0 0 3px #0a89921c,0 10px 22px #17384b18}
+.config-panel{border-radius:14px}.device-tabs{background:#f3f7f8;border-radius:9px;padding:4px}
+.device-tabs button{border-radius:7px}.device-tabs button.active{background:#fff;color:#087f8c;box-shadow:0 2px 8px #1a3b4b12}
+.port-button{border:1px solid #dce6eb;border-radius:9px;background:#fbfdfe;transition:border-color .18s,background .18s}
+.port-button:hover:not(:disabled){border-color:#7dbdc2;background:#f1f9f9}
+.setup-button,.ping-button{border-radius:9px;transition:filter .18s,transform .18s}
+.setup-button:not(:disabled):hover,.ping-button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.status-panel{background:linear-gradient(160deg,#fff,#f8fbfc)}.check-row{border-bottom:1px solid #edf1f3}
+.sim-footer{margin-top:18px;padding:18px 20px;border:1px solid #d7e2e8;border-radius:13px;background:#142d40;color:#eaf3f6;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-brand,.footer-support{display:flex;flex-direction:column;gap:5px}
+.footer-brand>b{font-size:16px;letter-spacing:.3px;color:#fff}
+.footer-brand>span,.sim-footer>small,.footer-support>span{font-size:10px;color:#b6c8d2}
+.footer-support>a{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;color:#bdf4e4;font-size:12px;font-weight:750;text-decoration:none}
+.footer-support>a:hover{text-decoration:underline;color:#fff}.footer-support strong{color:#fff;font-weight:800}
+@media(max-width:680px){.sim-main{padding:10px 9px 14px}.sim-header{padding:14px;border-radius:12px;gap:10px}.sim-header h1{font-size:22px;line-height:1.15}.sim-header-actions{gap:7px;flex-wrap:wrap}.lab-toolbar{padding:8px;border-radius:10px}.mission-strip{padding:13px;border-radius:12px}.sim-footer{align-items:flex-start;flex-direction:column;padding:16px}.footer-support>a{font-size:11px}}
