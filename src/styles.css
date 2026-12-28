@@ -520,3 +520,11 @@ body{margin:0;overflow:hidden}
 .ai-launcher span:after{border-left-color:#087f8c}
 @keyframes supportLabelBlink{0%,100%{opacity:1}50%{opacity:.58}}
 @media(max-width:680px){.printerlab-ai{right:14px;bottom:16px;flex-direction:column;gap:12px}.whatsapp-launcher{width:48px;height:48px;flex-basis:48px}.ai-launcher{width:52px;height:52px;flex-basis:52px}.whatsapp-launcher span,.ai-launcher span{font-size:10px;padding:6px 9px}}
+
+/* Cable selector aligned beside PC and printer icons */
+.sim-left>.sim-panel:first-child{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.sim-left>.sim-panel:first-child>.sim-panel-title{flex:0 0 100%;margin-bottom:0}
+.dock-cable-slot{display:flex;align-items:center;justify-content:flex-start}
+.dock-cable-slot .cable-choice{margin:0}
+.sim-left>.sim-panel:first-child .connect-tip{flex:0 0 100%}
+@media(max-width:680px){.sim-left>.sim-panel:first-child{gap:6px}.dock-cable-slot{align-self:flex-start}}
