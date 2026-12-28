@@ -114,6 +114,15 @@
 .device-tabs span{padding:9px 14px;color:#62788c;font-size:9px;font-weight:700;border:1px solid transparent;border-bottom:0;border-radius:5px 5px 0 0}
 .device-tabs span.active{background:#fff;color:#167e82;border-color:#c8d2db;position:relative;top:1px}
 .sim-right:has(.config-form) .config-form{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;background:#fff}
+/* Windows desktop spans the full configuration dialog instead of occupying one grid column */
+.sim-right:has(.config-form) .windows-lab{grid-column:1/-1;width:100%;min-width:0;margin-top:2px}
+.sim-right:has(.config-form) .win-wallpaper{height:clamp(320px,52vh,440px)}
+.sim-right:has(.config-form) .win-window{left:50%;top:50%;transform:translate(-50%,-50%);width:min(76%,680px);min-height:210px}
+.sim-right:has(.config-form) .win-content{padding:20px 22px}
+.sim-right:has(.config-form) .win-content>b{font-size:16px}
+.sim-right:has(.config-form) .win-content p{font-size:11px}
+.sim-right:has(.config-form) .win-action{font-size:11px;min-height:38px}
+
 .sim-right:has(.config-form) .config-form>.port-heading{grid-column:1/-1;color:#5e7488;border-bottom:1px solid #dce3e9;padding:5px 0 7px;font-size:8px;letter-spacing:1.1px}
 .sim-right:has(.config-form) .config-form>label{color:#42596e;font-size:9px}
 .sim-right:has(.config-form) .config-form input:not([type=checkbox]),.sim-right:has(.config-form) .config-form select{background:#fff;color:#20384c;border:1px solid #c4d0da;padding:10px}
