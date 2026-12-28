@@ -41,7 +41,8 @@ function PrinterHardware({printer,onChange}){
   <p className="hardware-tip">Complete the physical actions in order: open the access panel, fit the toner, close the panel, extend the tray, load paper and close the tray.</p>
  </div>
 }
-\n
+
+
 function WindowsDesktop({printer,usbConnected,onInstall,onDetect,onQueue}){
  const [screen,setScreen]=useState("desktop"),[start,setStart]=useState(false),[wizard,setWizard]=useState(0);
  const open=(name)=>{setScreen(name);setStart(false)};
@@ -69,7 +70,8 @@ function WindowsDesktop({printer,usbConnected,onInstall,onDetect,onQueue}){
   <div className="win-lab-caption"><span className="win-led"/> Windows 11 training environment <small>{printer?.detected?"Printer detected":usbConnected?"USB device connected":"Waiting for printer connection"}</small></div>
  </div>
 }
-\n
+
+
 const faults=[
  {id:"offline",title:"Printer shows Offline",symptom:"Windows lists the printer, but jobs stay paused or show Offline.",cause:"Printer power or USB connection is interrupted, or Windows has paused the printer.",steps:["Check that the printer power is ON.","Check that the USB cable is connected at both ends.","Open Printers & scanners and confirm the correct printer is selected.","Clear Use Printer Offline and resume the print queue."],fix:"Restore power and USB, then resume the printer queue."},
  {id:"paper",title:"Paper jam",symptom:"The printer reports a paper jam and stops printing.",cause:"Paper is trapped in the feed path or the tray is loaded incorrectly.",steps:["Turn the printer off before clearing the jam.","Open the access panel and paper tray.","Remove jammed paper gently in the direction of the paper path.","Reload aligned paper and close all covers."],fix:"Clear the paper path, reload paper and close the covers."},
@@ -93,7 +95,8 @@ function PracticalExam(){
  const score=examQuestions.filter((q,i)=>answers[i]===String(q.correct)).length;
  return <section className="sim-panel page-panel"><span className="sim-overline">STUDENT KNOWLEDGE CHECK</span><h2>Printer installation practical exam</h2><p>Answer all five questions. Submit when you are ready to see your score and explanations.</p><div className="exam-meta"><span>5 questions</span><span>1 point each</span><span>{Object.keys(answers).length}/5 answered</span></div>{examQuestions.map((q,i)=><div className="exam-question" key={i}><b>{i+1}. {q.q}</b>{q.a.map((a,j)=><label className={"exam-option "+(answers[i]===String(j)?"chosen":"")} key={j}><input type="radio" name={"q"+i} checked={answers[i]===String(j)} disabled={submitted} onChange={()=>setAnswers(old=>({...old,[i]:String(j)}))}/>{a}</label>)}{submitted&&<div className={"exam-explanation "+(answers[i]===String(q.correct)?"correct":"incorrect")}>{answers[i]===String(q.correct)?"Correct. ":"Not quite. "}{q.why}</div>}</div>)}{!submitted?<button className="ping-button" disabled={Object.keys(answers).length!==5} onClick={()=>setSubmitted(true)}>Submit exam</button>:<div className="exam-result"><b>Score: {score}/5 ({Math.round(score/5*100)}%)</b><p>{score>=4?"Excellent work. You understand the key installation steps.":"Review the explanations and try again to improve your score."}</p><button className="setup-button secondary" onClick={()=>{setAnswers({});setSubmitted(false)}}>Retake exam</button></div>}</section>
 }
-\nfunction Node({d,selected,onSelect,move,count}){return <div className={"device-node "+d.type+(selected?" selected":"")+(d.powered?"":" unpowered")} style={{left:d.x,top:d.y}} draggable onDragStart={e=>{e.dataTransfer.setData("text/device",d.id);move(d.id)}} onClick={e=>{e.stopPropagation();onSelect(d.id)}}><i className="node-led"/><div className="node-icon"><Icon type={d.type}/></div><b>{d.name}</b><small>{d.type==="pc"?"Windows 11 PC":d.type==="printer"?d.modelName||"Printer":"AC power outlet"}</small><span className="node-state">{d.type==="printer"?(d.powered?"POWER ON":"POWER OFF"):d.type==="pc"?"WORKSTATION":"AC SUPPLY"} · {count} LINK</span></div>}
+
+function Node({d,selected,onSelect,move,count}){return <div className={"device-node "+d.type+(selected?" selected":"")+(d.powered?"":" unpowered")} style={{left:d.x,top:d.y}} draggable onDragStart={e=>{e.dataTransfer.setData("text/device",d.id);move(d.id)}} onClick={e=>{e.stopPropagation();onSelect(d.id)}}><i className="node-led"/><div className="node-icon"><Icon type={d.type}/></div><b>{d.name}</b><small>{d.type==="pc"?"Windows 11 PC":d.type==="printer"?d.modelName||"Printer":"AC power outlet"}</small><span className="node-state">{d.type==="printer"?(d.powered?"POWER ON":"POWER OFF"):d.type==="pc"?"WORKSTATION":"AC SUPPLY"} · {count} LINK</span></div>}
 export default function App(){
  const [devices,setDevices]=useState([]),[links,setLinks]=useState([]),[selected,setSelected]=useState(null),[cable,setCable]=useState("usb"),[pending,setPending]=useState(null),[view,setView]=useState("workspace"),[events,setEvents]=useState(["Welcome to PrinterLab.","Add a computer, printer and wall outlet to begin."]),[test,setTest]=useState(null),[dragged,setDragged]=useState(null);
  const current=devices.find(d=>d.id===selected),printer=devices.find(d=>d.type==="printer"),pc=devices.find(d=>d.type==="pc");
