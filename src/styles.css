@@ -235,3 +235,9 @@ body{margin:0;overflow:hidden}
 .device-ports-tab .port-button{width:100%;display:flex;align-items:center;text-align:left;cursor:default}
 .lab-tool-group button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:680px){.device-tabs button{padding:8px 9px;font-size:8px}.device-info-card{padding:10px}}
+
+/* Full-width workspace: remove the left navigation rail entirely */
+.sim-app{width:100%;min-width:0}
+.sim-sidebar{display:none!important}
+.sim-main{width:100%;max-width:none;min-width:0;flex:1 1 100%;margin:0}
+@media(max-width:900px){.sim-main{width:100%;max-width:none;flex:1 1 100%}}
