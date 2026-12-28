@@ -40,7 +40,7 @@ function DeviceNode({device,selected,onSelect,onDragStart,connected}) {
 export default function App(){
  const [devices,setDevices]=useState(initialDevices);
  const [links,setLinks]=useState(initialLinks);
- const [selected,setSelected]=useState("pc-1");
+ const [selected,setSelected]=useState(null);
  const [cable,setCable]=useState("ethernet");
  const [config,setConfig]=useState({tab:"config",name:""});
  const [consoleLines,setConsoleLines]=useState(["PrinterLab virtual terminal ready.","Add devices, connect cables, configure IP settings, then test with ping."]);
@@ -86,7 +86,7 @@ export default function App(){
    const output=ok?[ `PING ${pr.ip} from ${pc.ip}`, "Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)"]:["PING "+(pr?.ip||"printer"),!powered?"Request failed: one or more devices are powered off.":!usb&&!ether?"Destination unreachable: no valid USB or Ethernet path.":!addressing?"Network error: source and destination are not in the same subnet.":"Request timed out."];
    setPing(output);output.forEach(log);
  };
- const reset=()=>{setDevices(initialDevices);setLinks([]);setSelected("pc-1");setPing(null);setConfig({tab:"config",name:""});setConsoleLines(["Lab reset.","Add devices, connect cables, configure IP settings, then test with ping."]);};
+ const reset=()=>{setDevices(initialDevices);setLinks([]);setSelected(null);setPing(null);setConfig({tab:"config",name:""});setConsoleLines(["Lab reset.","Add devices, connect cables, configure IP settings, then test with ping."]);};
  const dragStart=(e,id)=>{setDragged(id);e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",id)};
  const dropCanvas=e=>{e.preventDefault();const id=e.dataTransfer.getData("text/plain")||dragged;if(!id)return;const rect=e.currentTarget.getBoundingClientRect();const d=devices.find(x=>x.id===id);if(d)updateDevice(id,{x:Math.max(8,e.clientX-rect.left-55),y:Math.max(8,e.clientY-rect.top-55)});setDragged(null)};
  const beginPaletteDrag=(e,type)=>{e.dataTransfer.setData("application/printerlab-device",type);e.dataTransfer.effectAllowed="copy";};
