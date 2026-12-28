@@ -29,6 +29,7 @@ function PrinterHardware({printer,onChange}){
     {printer.toner&&<g><rect x="194" y="145" width="105" height="17" rx="5" fill="#182735" stroke="#70d9c7" strokeWidth="2"/><rect x="207" y="149" width="78" height="8" rx="3" fill="#465c6d"/></g>}
     {printer.trayOpen&&<path d="M148 202 L338 176 L371 209 L181 237 Z" fill="#c9d5df" stroke="#6d8294" strokeWidth="2"/ >}
     {printer.paper&&<path d="M181 212 L336 191 L352 204 L195 225 Z" fill="#fff" stroke="#a4b5c3" strokeWidth="1"/>}
+    {printer.printed&&<g className="printed-sheet"><path d="M188 177 L330 157 L343 170 L201 191 Z" fill="#fff" stroke="#7d93a5" strokeWidth="1.5"/><path d="M205 179 L320 163" stroke="#3d596f" strokeWidth="2"/><path d="M207 184 L300 171" stroke="#8ba0b1" strokeWidth="1.5"/><path d="M210 188 L285 177" stroke="#8ba0b1" strokeWidth="1.5"/></g>}
    </svg>
    <span className={"hardware-led "+(printer.powered?"on":"")}>{printer.powered?"POWER ON":"POWER OFF"}</span>
   </div>
@@ -124,12 +125,12 @@ export default function App(){
   setLinks(old=>[...old,{id:uid(),a:first.id,b:d.id,portA:fp.id,portB:p.id,type:"usb"}]);log("USB cable connected: "+first.name+" "+fp.label+" ↔ "+d.name+" "+p.label+".");setPending(null);setTest(null);
  };
  const chooseModel=id=>{const m=models.find(x=>x.id===id);update(current.id,{modelId:id,modelName:m.model,driver:false,detected:false,queue:false});log("Printer model set to "+m.brand+" "+m.model+".")};
- const installDriver=()=>{if(!printer){log("Select a printer model before installing its driver.");return}update(printer.id,{driver:true,detected:false,queue:false});log(models.find(m=>m.id===printer.modelId).driver+" installed successfully from the Downloads setup wizard.")};
- const detect=()=>{if(!printer?.driver||!usbConnected||!printer.powered){log("Windows cannot detect the printer. Check that it is powered on and USB is connected.");return}update(printer.id,{detected:true});log("Windows detected "+printer.modelName+".")};
- const addQueue=()=>{if(!printer?.detected){log("Add the printer in Windows before configuring its print queue.");return}update(printer.id,{queue:true});log("Printer added to Windows. Print queue is ready.")};
+ const installDriver=()=>{if(!printer){log("Select a printer model before installing its driver.");return}update(printer.id,{driver:true,detected:false,queue:false,printed:false});log(models.find(m=>m.id===printer.modelId).driver+" installed successfully from the Downloads setup wizard.")};
+ const detect=()=>{if(!printer?.driver||!usbConnected||!printer.powered){log("Windows cannot detect the printer. Check that it is powered on and USB is connected.");return}update(printer.id,{detected:true,printed:false});log("Windows detected "+printer.modelName+".")};
+ const addQueue=()=>{if(!printer?.detected){log("Add the printer in Windows before configuring its print queue.");return}update(printer.id,{queue:true,printed:false});log("Printer added to Windows. Print queue is ready.")};
  const checks=[["Computer added",!!pc],["Printer added",!!printer],["Printer powered on",!!printer?.powered],["USB data cable connected",usbConnected],["Toner installed",!!printer?.toner],["Paper loaded and tray closed",!!printer?.paper&&!printer?.trayOpen],["Front access panel closed",!!printer?.cover&&!printer?.frontOpen],["Correct driver installed",!!printer?.driver],["Windows detected printer",!!printer?.detected],["Print queue ready",!!printer?.queue]];
  const progress=checks.filter(x=>x[1]).length;
- const runTest=()=>{const ok=checks.every(x=>x[1]);setTest({ok,checks});log(ok?"TEST PAGE PRINTED SUCCESSFULLY. Installation complete.":"Test page failed. Review the incomplete requirements.");};
+ const runTest=()=>{const ok=checks.every(x=>x[1]);setTest({ok,checks});if(ok&&printer)update(printer.id,{printed:true});log(ok?"TEST PAGE PRINTED SUCCESSFULLY. Installation complete.":"Test page failed. Review the incomplete requirements.");};
  const reset=()=>{setDevices([]);setLinks([]);setSelected(null);setPending(null);setTest(null);setEvents(["Lab reset.","Build a new printer installation from the device catalog."])};
  const drop=e=>{e.preventDefault();const type=e.dataTransfer.getData("text/catalog");if(type){add(type);return}const id=e.dataTransfer.getData("text/device")||dragged;if(id){const r=e.currentTarget.getBoundingClientRect();update(id,{x:Math.max(5,(e.clientX-r.left)/zoom-55),y:Math.max(5,(e.clientY-r.top)/zoom-55)});setDragged(null)}};
  const lines=links.map(l=>{const a=devices.find(d=>d.id===l.a),b=devices.find(d=>d.id===l.b);if(!a||!b)return null;const aRight=a.type==="pc",bRight=b.type==="pc";return {...l,x1:a.x+(aRight?110:0),y1:a.y+56,x2:b.x+(bRight?110:0),y2:b.y+56,labelA:l.portA==="usbA"?"USB-A":"USB-B",labelB:l.portB==="usbA"?"USB-A":"USB-B"};}).filter(Boolean);
