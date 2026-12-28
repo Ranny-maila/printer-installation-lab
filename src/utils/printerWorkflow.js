@@ -23,3 +23,10 @@ export function getInstallationChecks({ pc, printer, connectionReady }) {
     ["Print queue ready", Boolean(printer?.queue)],
   ];
 }
+
+export function getCompatibleConnectionState({ connectionType, networkConnected = false, modelConnections = ["usb"] }) {
+  if (connectionType && modelConnections.includes(connectionType)) {
+    return { connectionType, networkConnected: Boolean(networkConnected) };
+  }
+  return { connectionType: null, networkConnected: false };
+}
