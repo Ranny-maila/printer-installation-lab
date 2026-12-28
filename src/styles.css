@@ -26,3 +26,77 @@
 @media(max-width:1450px){.sim-workspace-layout{grid-template-columns:minmax(0,1fr) 295px}.topology-canvas{height:550px}.sim-left{grid-template-columns:1fr 1fr}.sim-left>.sim-panel:last-child{grid-column:1/-1}.lab-tool-hint{display:none}}
 @media(max-width:1050px){.sim-workspace-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "palette" "right"}.sim-right{grid-template-columns:1fr 1fr}.sim-right .config-panel{grid-row:span 2}.topology-canvas{height:520px}}
 @media(max-width:680px){.sim-main{padding:12px 9px}.sim-header h1{font-size:18px}.lab-toolbar{padding:5px;margin-bottom:12px}.lab-tool-group{gap:2px}.lab-tool-group button{font-size:8px;padding:8px 7px;gap:4px}.lab-tool-group button svg{width:13px}.sim-workspace-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "palette" "right"}.sim-left{grid-template-columns:1fr}.sim-left>.sim-panel:last-child{grid-column:auto}.sim-right{grid-template-columns:1fr}.sim-right .config-panel{grid-row:auto}.topology-canvas{height:470px}.device-node{width:112px;min-height:116px;padding:7px;transform:none}.node-icon{height:34px}.node-icon svg{width:25px;height:25px}.device-node b{font-size:9px}.device-node small{font-size:7px}.node-state{font-size:6px}.mission-strip{padding:13px}.mission-strip h2{font-size:16px}.sim-left>.sim-panel{min-height:unset}.catalog-item{min-height:52px}}
+
+/* Workspace layout: top tools, large open canvas, equipment dock below */
+.sim-main{padding:18px 22px 18px;max-width:none;width:100%}
+.sim-header{margin-bottom:10px}
+.sim-header h1{font-size:23px}
+.lab-toolbar{margin:0 0 12px;padding:7px 10px;background:#e9eef3;border:1px solid #c8d2dc;border-radius:7px;box-shadow:0 2px 6px #17253612}
+.lab-tool-group{gap:3px}
+.lab-tool-group button{color:#34475b;padding:8px 11px;font-size:10px;border-radius:5px}
+.lab-tool-group button svg{width:15px;height:15px}
+.lab-tool-group button:hover,.lab-tool-group button.selected{background:#d7e5ef;border-color:#a9bdcc;color:#10283b}
+.lab-tool-group button.selected{box-shadow:inset 0 -2px #168f88}
+.lab-tool-hint{color:#506477}
+.toolbar-caption{font-size:8px;font-weight:800;letter-spacing:1.3px;color:#718397;padding:0 8px}
+.toolbar-divider{height:23px;width:1px;background:#c4ced8;margin:0 5px}
+.sim-main:has(.sim-workspace-layout) .mission-strip{display:none}
+.sim-workspace-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"config" "stage" "palette";gap:10px;align-items:stretch}
+.sim-right{grid-area:config;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:10px;align-items:start}
+.sim-right .config-panel,.sim-right .status-panel{max-height:210px;overflow:auto;padding:11px 14px}
+.sim-right .sim-panel-title{margin-bottom:8px}
+.sim-right .config-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:center}
+.sim-right .config-form>.port-heading{grid-column:1/-1;margin:2px 0}
+.sim-right .config-form>label{min-width:0}
+.sim-right .config-form>.hardware-lab{grid-column:1/-1;display:grid;grid-template-columns:210px minmax(0,1fr);gap:8px;padding:4px}
+.sim-right .hardware-illustration{min-height:110px}
+.sim-right .hardware-illustration svg{max-height:125px}
+.sim-right .hardware-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.sim-right .hardware-step{padding:5px;gap:5px}
+.sim-right .hardware-tip{display:none}
+.sim-right .config-form>.setup-button{align-self:end}
+.sim-right .config-form>.delete-device{align-self:end}
+.sim-right .status-stats{display:grid;grid-template-columns:repeat(3,1fr)}
+.sim-right .check-row{padding:4px 1px;font-size:8px}
+.sim-right .check-row b{font-size:7px}
+.sim-center{grid-area:stage;display:block;min-width:0}
+.topology-panel{padding:0;border:1px solid #b9c5d0;background:#f8fafc;box-shadow:0 2px 8px #0b1b2b18}
+.topology-toolbar{padding:9px 14px;background:#e8edf2;border-bottom:1px solid #c7d0d9}
+.topology-toolbar h3{color:#172b3e;font-size:12px}
+.topology-toolbar>div:first-child span{color:#62778b;font-size:8px}
+.topology-tools span{background:#f8fafc;border:1px solid #c5d0d9;color:#52677b}
+.topology-canvas{height:clamp(470px,61vh,760px);position:relative;overflow:hidden;background-color:#fff;background-image:linear-gradient(#e9edf1 1px,transparent 1px),linear-gradient(90deg,#e9edf1 1px,transparent 1px);background-size:24px 24px}
+.canvas-watermark{color:#d7dfe6;font-size:10px;letter-spacing:2px}
+.device-node{width:126px;min-height:116px;padding:9px;background:linear-gradient(160deg,#f9fcff,#e6edf3);border:1px solid #9aabba;color:#1b3347;box-shadow:0 3px 9px #25384a24;gap:4px}
+.device-node.selected{border:2px solid #149d91;box-shadow:0 0 0 3px #149d911a,0 4px 10px #25384a22}
+.device-node b{color:#18334a;font-size:10px}.device-node small{color:#62778a}.node-state{color:#597187}.node-icon{height:39px;color:#168d91}.node-icon svg{width:29px;height:29px}.node-led{background:#27b98d;box-shadow:0 0 7px #27b98d}
+.device-node.unpowered .node-led{background:#98a5b1;box-shadow:none}
+.link-layer line{stroke-width:4}
+.canvas-empty{color:#738496}.canvas-empty svg{color:#9eacb8}.canvas-empty b{color:#41576b}.canvas-empty span{color:#8190a0}
+.canvas-legend{background:#f0f3f6;border-top:1px solid #d5dde4;padding:7px 13px}.canvas-legend span,.canvas-legend small{color:#566a7d}
+.sim-left{grid-area:palette;display:grid;grid-template-columns:minmax(260px,1.35fr) minmax(230px,1fr) minmax(190px,.8fr);gap:9px;align-items:stretch}
+.sim-left>.sim-panel{padding:10px 12px;min-height:0;background:#edf2f6;border:1px solid #c6d0d9;box-shadow:0 2px 5px #17253610}
+.sim-left .sim-panel-title{margin-bottom:7px}
+.sim-left .sim-panel-title>div>span{color:#687c8f;font-size:8px}
+.sim-left .sim-panel-title h3{color:#20394f;font-size:11px}
+.sim-left .catalog-item{display:inline-flex;vertical-align:top;flex-direction:column;justify-content:center;text-align:center;gap:4px;width:calc(33.333% - 5px);min-height:82px;margin:2px;border:1px solid #c5d0da;background:#fff;color:#29445a;padding:7px 4px;cursor:grab}
+.sim-left .catalog-item:hover{border-color:#269f98;background:#f7ffff;box-shadow:0 2px 7px #1a77741c}
+.sim-left .catalog-icon{width:34px;height:34px;margin:0 auto;border-radius:7px;background:#e6eef4;color:#277c91}
+.sim-left .catalog-icon svg{width:22px;height:22px}
+.sim-left .catalog-item>span:nth-child(2){display:flex;flex-direction:column;align-items:center}
+.sim-left .catalog-item b{font-size:9px;color:#263f54}
+.sim-left .catalog-item small{font-size:7px;color:#788b9d}
+.sim-left .catalog-item strong{display:none}
+.sim-left .cable-choice{display:inline-flex;vertical-align:top;width:calc(50% - 5px);min-height:68px;margin:2px;padding:8px 7px;background:#fff;border:1px solid #c5d0da;color:#29445a}
+.sim-left .cable-choice.chosen{background:#e2f4f1;border-color:#3a9d91}
+.sim-left .cable-choice b{font-size:8px;color:#29445a}
+.sim-left .cable-choice small{font-size:7px;color:#718397}
+.sim-left .connect-tip{font-size:7px;color:#63788a;margin-top:5px}
+.sim-left .panel-help{font-size:8px;color:#62778a;margin:5px 0}
+.sim-left .ping-button{padding:9px;font-size:9px}
+.sim-left .test-result{padding:6px;margin-top:5px}
+.sim-left .test-result b,.sim-left .test-result small{font-size:7px}
+.terminal-panel{margin-top:9px;background:#101d2c;border-color:#2b4058}
+.terminal-panel .sim-panel-title h3{color:#dbe7f0}
+@media(max-width:1100px){.sim-right{grid-template-columns:1fr}.sim-right .status-panel{display:none}.sim-left{grid-template-columns:1fr 1fr}.sim-left>.sim-panel:last-child{grid-column:1/-1}.topology-canvas{height:520px}}
+@media(max-width:680px){.sim-main{padding:10px 8px}.lab-toolbar{overflow-x:auto}.lab-tool-group{flex-wrap:nowrap;min-width:max-content}.sim-right .config-form{grid-template-columns:1fr 1fr}.sim-right .config-form>.hardware-lab{grid-template-columns:1fr}.sim-left{grid-template-columns:1fr}.sim-left>.sim-panel:last-child{grid-column:auto}.sim-left .catalog-item{width:calc(33.333% - 5px)}.topology-canvas{height:480px}.sim-header h1{font-size:17px}}
