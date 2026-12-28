@@ -45,7 +45,14 @@ function Printer3D({printer,usbConnected}){
    const cableMesh=new THREE.Mesh(new THREE.TubeGeometry(cableCurve,32,.045,8,false),mat("#263746"));
    cableMesh.castShadow=true;body.add(cableMesh);
   }
-  if(printer.frontOpen){const panel=box(2.35,.12,.16,dark,0,.75,1.3);panel.rotation.x=-.75;panel.position.y=.35;}
+  const frontPanel=new THREE.Group();frontPanel.position.set(0,.72,1.13);body.add(frontPanel);
+  const panelMesh=new THREE.Mesh(new THREE.BoxGeometry(2.35,.12,.16,dark),dark);panelMesh.position.set(0,-.04,.08);panelMesh.castShadow=true;frontPanel.add(panelMesh);
+  frontPanel.rotation.x=printer.frontOpen?-.82:0;
+  const trayGroup=new THREE.Group();trayGroup.position.set(0,.24,1.12);body.add(trayGroup);
+  const trayMesh=new THREE.Mesh(new THREE.BoxGeometry(2.25,.12,.85,trayMat));trayMesh.position.set(0,0,.35);trayMesh.castShadow=true;trayGroup.add(trayMesh);
+  trayGroup.position.z=printer.trayOpen?1.45:1.12;
+  if(printer.paper){const paper=new THREE.Mesh(new THREE.BoxGeometry(1.9,.045,.72,paperMat),paperMat);paper.position.set(0,.09,.35);paper.castShadow=true;trayGroup.add(paper);}
+  if(printer.printed){const sheet=new THREE.Mesh(new THREE.BoxGeometry(1.65,.035,.68,paperMat),paperMat);sheet.position.set(0,.58,1.38);sheet.rotation.x=-.15;sheet.castShadow=true;body.add(sheet);}
   if(printer.toner){box(1.45,.22,.5,mat("#202d3a"),0,1.02,.68);box(1.1,.07,.32,mat("#4b6274"),0,1.16,.68);}
   if(printer.trayOpen){const tray=box(2.25,.12,.85,trayMat,0,.18,1.55);tray.rotation.x=-.08;}
   if(printer.paper){box(1.9,.045,.72,paperMat,0,.28,1.52);}
