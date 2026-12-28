@@ -30,6 +30,9 @@ npm run preview
 ## Important simulation boundary
 This is a browser-based training simulator. It does not run a real Windows virtual machine, install vendor drivers on the student's computer, control physical printer hardware, or send real print jobs. Hardware and Windows actions are simulated in the application.
 
+## Version 1 development plan
+See [DEVELOPMENT_PLAN.md](./DEVELOPMENT_PLAN.md) for the current feature audit, selected scope, phased roadmap, acceptance criteria and release gates.
+
 ## Planned phases
 1. Foundation and first practical mission
 2. Detailed interactive 3D printer model and drag-to-connect ports/cables
