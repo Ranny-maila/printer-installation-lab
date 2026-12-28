@@ -79,8 +79,8 @@ export default function App(){
    const usb=connected(pc.id,pr.id,"usb"),ether=networkReachable(pc,pr);
    const powered=pc.powered&&pr.powered;
    const addressing=sameSubnet(pc.ip,pr.ip,pc.mask);
-   const ok=powered&&(usb||ether)&&addressing;
-   const output=ok?[ `PING ${pr.ip} from ${pc.ip}`, "Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)"]:["PING "+(pr?.ip||"printer"),!powered?"Request failed: one or more devices are powered off.":!usb&&!ether?"Destination unreachable: no valid USB or Ethernet path.":!addressing?"Network error: source and destination are not in the same subnet.":"Request timed out."];
+   const ok=powered&&ether&&addressing;
+   const output=ok?[ `PING ${pr.ip} from ${pc.ip}`, "Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Reply: bytes=32 time<1ms TTL=64","Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)"]:["PING "+(pr?.ip||"printer"),!powered?"Request failed: one or more devices are powered off.":!ether?(usb?"USB is a local printer connection; use an Ethernet path to test IP reachability with ping.":"Destination unreachable: no Ethernet network path."):!addressing?"Network error: source and destination are not in the same subnet.":"Request timed out."];
    setPing(output);output.forEach(log);
  };
  const reset=()=>{setDevices(initialDevices);setLinks([]);setSelected(null);setPing(null);setConfig({tab:"config",name:""});setConsoleLines(["Lab reset.","Add devices, connect cables, configure IP settings, then test with ping."]);};
