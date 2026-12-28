@@ -528,3 +528,20 @@ body{margin:0;overflow:hidden}
 .dock-cable-slot .cable-choice{margin:0}
 .sim-left>.sim-panel:first-child .connect-tip{flex:0 0 100%}
 @media(max-width:680px){.sim-left>.sim-panel:first-child{gap:6px}.dock-cable-slot{align-self:flex-start}}
+
+
+/* Device catalog: computer, printer and cable on one horizontal row */
+.sim-left-panels{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sim-left-panels>.sim-panel:first-child{display:flex;flex-direction:row;align-items:center;gap:10px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:12px;min-height:116px}
+.sim-left-panels>.sim-panel:first-child>.sim-panel-title{flex:0 0 auto;margin:0;padding:0}
+.sim-left-panels>.sim-panel:first-child .catalog-item,
+.sim-left-panels>.sim-panel:first-child .dock-cable-slot{flex:0 0 auto;margin:0}
+.sim-left-panels>.sim-panel:first-child .connect-tip,
+.sim-left-panels>.sim-panel:first-child .pending-note{display:none}
+.sim-left-panels>.sim-panel:first-child .catalog-item{width:94px;height:94px}
+.sim-left-panels>.sim-panel:first-child .dock-cable-slot .cable-choice{width:94px;height:94px}
+@media(max-width:680px){
+ .sim-left-panels>.sim-panel:first-child{gap:8px;min-height:112px;padding:10px}
+ .sim-left-panels>.sim-panel:first-child .catalog-item,
+ .sim-left-panels>.sim-panel:first-child .dock-cable-slot .cable-choice{width:88px;height:88px}
+}
