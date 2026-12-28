@@ -466,3 +466,9 @@ body{margin:0;overflow:hidden}
 .footer-brand>span,.sim-footer>small{font-size:10px;color:#b6c8d2}
 .footer-whatsapp{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#20c66b;color:#fff;text-decoration:none;box-shadow:0 3px 10px #061c1830;transition:transform .18s,filter .18s}.footer-whatsapp:hover{transform:scale(1.08);filter:brightness(1.06)}
 @media(max-width:680px){.sim-main{padding:10px 9px 14px}.sim-header{padding:14px;border-radius:12px;gap:10px}.sim-header h1{font-size:22px;line-height:1.15}.sim-header-actions{gap:7px;flex-wrap:wrap}.lab-toolbar{padding:8px;border-radius:10px}.mission-strip{padding:13px;border-radius:12px}.sim-footer{align-items:flex-start;flex-direction:column;padding:16px}.footer-support>a{font-size:11px}}
+
+
+/* Floating WhatsApp-only footer: remove the footer container entirely */
+.sim-footer{display:flex!important;justify-content:flex-end!important;align-items:center!important;margin:8px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important}
+.sim-footer .footer-whatsapp{width:42px;height:42px;flex:0 0 42px;border-radius:50%;box-shadow:0 3px 10px #061c1830}
+@media(max-width:680px){.sim-footer{display:flex!important;flex-direction:row!important;align-items:center!important;padding:0!important;margin:8px 0 0!important}}
