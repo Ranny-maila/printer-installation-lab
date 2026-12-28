@@ -1,5 +1,5 @@
 import React,{useState} from "react";
-import {Check,ClipboardList,Monitor,MousePointer2,Plug,Power,Printer,RotateCcw,Settings,ShieldCheck,Trash2,Usb,FileText,AlertTriangle,ZoomIn,ZoomOut,Maximize2,Save,FolderOpen} from "lucide-react";
+import {Check,ClipboardList,Monitor,MousePointer2,Plug,Power,Printer,RotateCcw,Settings,ShieldCheck,Trash2,Usb,FileText,AlertTriangle,ZoomIn,ZoomOut,Maximize2,Save,FolderOpen,HardDrive} from "lucide-react";
 
 const catalog=[{type:"pc",name:"Computer",desc:"Windows workstation",icon:Monitor},{type:"printer",name:"Printer",desc:"USB laser printer",icon:Printer}];
 const ports={pc:[{id:"usbA",label:"USB-A port",kind:"usb"}],printer:[{id:"usbB",label:"USB-B port",kind:"usb"}]};
