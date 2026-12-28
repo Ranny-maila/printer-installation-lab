@@ -608,3 +608,32 @@ body{margin:0;overflow:hidden}
  .sim-left-panels>.sim-panel:first-child .catalog-icon,
  .sim-left-panels>.sim-panel:first-child .cable-icon{width:40px!important;height:40px!important}
 }
+
+
+/* Clean compact left-aligned device icon dock without boxes */
+.sim-left-panels{display:block!important;width:100%!important;min-width:0!important}
+.sim-left-panels>.sim-panel:first-child{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;
+ gap:9px!important;width:fit-content!important;max-width:100%!important;min-height:0!important;
+ margin:0!important;padding:5px 2px!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.sim-left-panels>.sim-panel:first-child>.sim-panel-title{display:none!important}
+.sim-left-panels>.sim-panel:first-child .catalog-item.icon-only-item,
+.sim-left-panels>.sim-panel:first-child .dock-cable-slot .cable-choice.icon-only-cable{
+ flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:42px!important;min-height:42px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.sim-left-panels>.sim-panel:first-child .catalog-icon,
+.sim-left-panels>.sim-panel:first-child .cable-icon{width:38px!important;height:38px!important;min-height:38px!important;margin:0!important;border-radius:8px!important}
+.sim-left-panels>.sim-panel:first-child .catalog-icon svg,
+.sim-left-panels>.sim-panel:first-child .cable-icon svg{width:26px!important;height:26px!important}
+.sim-left-panels>.sim-panel:first-child .catalog-item strong{right:0!important;top:0!important}
+.sim-left-panels>.sim-panel:first-child .dock-cable-slot{display:flex!important;flex:0 0 auto!important;width:auto!important}
+.sim-left-panels>.sim-panel:first-child .connect-tip,
+.sim-left-panels>.sim-panel:first-child .pending-note{display:none!important}
+@media(max-width:680px){
+ .sim-left-panels>.sim-panel:first-child{gap:7px!important;padding:4px 0!important}
+ .sim-left-panels>.sim-panel:first-child .catalog-item.icon-only-item,
+ .sim-left-panels>.sim-panel:first-child .dock-cable-slot .cable-choice.icon-only-cable{flex-basis:40px!important;width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
+}
