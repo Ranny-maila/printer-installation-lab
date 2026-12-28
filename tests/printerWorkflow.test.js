@@ -43,3 +43,11 @@ test("USB connection depends on the physical cable and model support, not printe
   assert.equal(isConnectionReady({ method: "usb", modelConnections: ["usb"], usbConnected: true, powered: false }), true);
   assert.equal(isConnectionReady({ method: "usb", modelConnections: ["wifi"], usbConnected: true, powered: true }), false);
 });
+
+import { getCompatibleConnectionState } from "../src/utils/printerWorkflow.js";
+
+test("changing printer model retains only a connection supported by the new model", () => {
+  assert.deepEqual(getCompatibleConnectionState({ connectionType: "wifi", networkConnected: true, modelConnections: ["usb", "wifi"] }), { connectionType: "wifi", networkConnected: true });
+  assert.deepEqual(getCompatibleConnectionState({ connectionType: "ethernet", networkConnected: true, modelConnections: ["usb"] }), { connectionType: null, networkConnected: false });
+  assert.deepEqual(getCompatibleConnectionState({ connectionType: null, modelConnections: ["usb"] }), { connectionType: null, networkConnected: false });
+});
