@@ -422,3 +422,10 @@ body{margin:0;overflow:hidden}
 .hardware-illustration .hardware-led{position:absolute;left:12px;bottom:30px;z-index:2}
 .rotate-hint{position:absolute;right:10px;bottom:9px;color:#536b7e;font-size:9px;letter-spacing:.2px;pointer-events:none}
 @media(max-width:680px){.printer-3d-view{height:205px;min-height:180px}.hardware-illustration .hardware-led{bottom:27px}.rotate-hint{font-size:8px}}
+
+/* Clear inspection guidance and tactile 3D controls */
+.printer-3d-view{box-shadow:inset 0 0 0 1px #d4dfe7,0 3px 12px #1b344510}
+.hardware-tip{padding:10px 12px;border-left:3px solid #3995a8;background:#f3f8fa;border-radius:5px;line-height:1.55}
+.hardware-step button:not(:disabled){cursor:pointer}
+.hardware-step button:disabled{opacity:.42;cursor:not-allowed}
+.rotate-hint{background:#ffffffd9;border:1px solid #d3dfe7;border-radius:5px;padding:5px 8px}
