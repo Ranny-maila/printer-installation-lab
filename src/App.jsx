@@ -1,4 +1,5 @@
-import React,{useState} from "react";
+import React,{useState,useEffect,useRef} from "react";
+import * as THREE from "three";
 import {Check,ClipboardList,Monitor,MousePointer2,Plug,Power,Printer,RotateCcw,Settings,ShieldCheck,Trash2,Usb,FileText,AlertTriangle,ZoomIn,ZoomOut,Maximize2,Save,FolderOpen,HardDrive} from "lucide-react";
 
 const catalog=[{type:"pc",name:"Computer",desc:"Windows workstation",icon:Monitor},{type:"printer",name:"Printer",desc:"USB laser printer",icon:Printer}];
@@ -8,38 +9,61 @@ const models=[{id:"hp-m404",brand:"HP",model:"LaserJet Pro M404dn",driver:"HP Un
 const uid=()=>Math.random().toString(36).slice(2,9);
 function Icon({type,size=25}){const C=catalog.find(x=>x.type===type)?.icon||Monitor;return <C size={size}/>}
 
+function Printer3D({printer}){
+ const host=useRef(null),drag=useRef({active:false,x:0,y:0});
+ useEffect(()=>{
+  const root=host.current;if(!root)return;
+  const scene=new THREE.Scene();scene.background=new THREE.Color("#e9f0f5");
+  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(5,3.4,6);camera.lookAt(0,.8,0);
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;root.appendChild(renderer.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x8798a8,2));
+  const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(4,7,5);key.castShadow=true;scene.add(key);
+  const fill=new THREE.DirectionalLight(0x9bc8e8,1.1);fill.position.set(-4,3,-4);scene.add(fill);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:"#e9f0f5",roughness:.95}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+  const body=new THREE.Group();scene.add(body);
+  const mat=(color,roughness=.55)=>new THREE.MeshStandardMaterial({color,roughness,metalness:.08});
+  const shell=mat("#cbd5df"),top=mat("#edf2f6"),dark=mat("#273849"),trayMat=mat("#9baaba"),paperMat=mat("#ffffff",.9);
+  const box=(w,h,d,material,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;body.add(m);return m};
+  box(3.25,1.55,2.25,shell,0,.9,0);
+  box(3.28,.22,2.3,top,0,1.76,0);
+  box(2.72,.12,1.9,mat("#dce5ec"),-.05,1.91,-.08);
+  box(2.55,.32,.12,dark,0,1.28,1.16);
+  box(2.2,.12,.08,mat("#111e2b"),0,1.26,1.24);
+  box(2.55,.15,.25,mat("#eef3f7"),0,.28,1.19);
+  box(2.35,.07,.12,mat("#ffffff"),0,.4,1.32);
+  const control=box(.55,.11,.38,dark,1.12,1.92,.65);
+  const ledMat=new THREE.MeshStandardMaterial({color:printer.powered?"#34d399":"#536577",emissive:printer.powered?"#0b9b70":"#000000",emissiveIntensity:printer.powered?1.5:0});
+  const led=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),ledMat);led.position.set(1.15,2,.67);body.add(led);
+  const portMat=mat("#172b3b");box(.35,.16,.13,portMat,-1.15,.65,-1.17);
+  const portGlow=new THREE.Mesh(new THREE.BoxGeometry(.18,.025,.02),mat("#6cc6d7"));portGlow.position.set(-1.15,.67,-1.24);body.add(portGlow);
+  if(printer.frontOpen){const panel=box(2.35,.12,.16,dark,0,.75,1.3);panel.rotation.x=-.75;panel.position.y=.35;}
+  if(printer.toner){box(1.45,.22,.5,mat("#202d3a"),0,1.02,.68);box(1.1,.07,.32,mat("#4b6274"),0,1.16,.68);}
+  if(printer.trayOpen){const tray=box(2.25,.12,.85,trayMat,0,.18,1.55);tray.rotation.x=-.08;}
+  if(printer.paper){box(1.9,.045,.72,paperMat,0,.28,1.52);}
+  if(printer.printed){const sheet=box(1.65,.035,.68,paperMat,0,.53,1.36);sheet.rotation.x=-.15;box(1.1,.012,.018,mat("#6c879b"),0,.555,1.25);}
+  let raf=0,angle=0;
+  const resize=()=>{const w=Math.max(root.clientWidth,240),h=Math.max(root.clientHeight,180);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+  resize();const observer=new ResizeObserver(resize);observer.observe(root);
+  const animate=()=>{raf=requestAnimationFrame(animate);if(!drag.current.active)angle+=(0-angle)*.018;body.rotation.y=angle;renderer.render(scene,camera)};animate();
+  const down=e=>{drag.current={active:true,x:e.clientX,y:e.clientY};root.setPointerCapture?.(e.pointerId)};
+  const move=e=>{if(!drag.current.active)return;angle+=(e.clientX-drag.current.x)*.012;body.rotation.x=Math.max(-.22,Math.min(.22,body.rotation.x+(e.clientY-drag.current.y)*.006));drag.current.x=e.clientX;drag.current.y=e.clientY};
+  const up=()=>{drag.current.active=false};
+  renderer.domElement.addEventListener("pointerdown",down);renderer.domElement.addEventListener("pointermove",move);renderer.domElement.addEventListener("pointerup",up);renderer.domElement.addEventListener("pointercancel",up);
+  return()=>{cancelAnimationFrame(raf);observer.disconnect();renderer.dispose();renderer.domElement.removeEventListener("pointerdown",down);renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("pointerup",up);renderer.domElement.removeEventListener("pointercancel",up);root.removeChild(renderer.domElement);scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}})};
+ },[printer.frontOpen,printer.toner,printer.trayOpen,printer.paper,printer.printed,printer.powered]);
+ return <div className="printer-3d-view" ref={host} aria-label="Interactive 3D printer. Drag to rotate and inspect."/>
+}
 function PrinterHardware({printer,onChange}){
  const set=(patch)=>onChange(printer.id,patch);
  return <div className="hardware-lab">
-  <div className="hardware-illustration">
-   <svg viewBox="0 0 420 250" role="img" aria-label="Interactive laser printer hardware illustration">
-    <defs><linearGradient id="printerBody" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#d9e3ec"/><stop offset="1" stopColor="#8799aa"/></linearGradient><linearGradient id="printerTop" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#f4f7fa"/><stop offset="1" stopColor="#b9c8d4"/></linearGradient></defs>
-    <ellipse cx="211" cy="222" rx="145" ry="13" fill="#050d17" opacity=".45"/>
-    <path d="M86 91 L300 62 L360 91 L360 192 L145 222 L86 191 Z" fill="url(#printerBody)" stroke="#62788b" strokeWidth="2"/>
-    <path d="M86 91 L300 62 L360 91 L145 122 Z" fill="url(#printerTop)" stroke="#7c91a3" strokeWidth="2"/>
-    <path d="M145 122 L360 91 L360 192 L145 222 Z" fill="#9eafbd" stroke="#657b8e" strokeWidth="2"/>
-    <path d="M164 143 L337 118 L337 158 L164 183 Z" fill="#1d2b38" stroke="#526778" strokeWidth="2"/>
-    <path d="M175 151 L325 130 L325 151 L175 172 Z" fill="#091522"/>
-    <path d="M160 190 L338 165 L338 184 L160 209 Z" fill="#dce5ec" stroke="#6b8091" strokeWidth="2"/>
-    <path d="M160 190 L338 165 L338 175 L160 200 Z" fill="#f2f5f7"/>
-    <path d="M112 80 L283 56 L320 72 L148 99 Z" fill="#e8eff5" stroke="#8194a5" strokeWidth="2"/>
-    <rect x="293" y="76" width="30" height="11" rx="3" fill="#263b4d" transform="rotate(-8 293 76)"/>
-    <circle cx="310" cy="81" r="3" fill={printer.powered?"#4ce0b4":"#687789"}/>
-    {printer.frontOpen&&<path d="M164 142 L337 117 L350 187 L176 211 Z" fill="#33495b" stroke="#9eb0be" strokeWidth="3"/>}
-    {printer.toner&&<g><rect x="194" y="145" width="105" height="17" rx="5" fill="#182735" stroke="#70d9c7" strokeWidth="2"/><rect x="207" y="149" width="78" height="8" rx="3" fill="#465c6d"/></g>}
-    {printer.trayOpen&&<path d="M148 202 L338 176 L371 209 L181 237 Z" fill="#c9d5df" stroke="#6d8294" strokeWidth="2"/ >}
-    {printer.paper&&<path d="M181 212 L336 191 L352 204 L195 225 Z" fill="#fff" stroke="#a4b5c3" strokeWidth="1"/>}
-    {printer.printed&&<g className="printed-sheet"><path d="M188 177 L330 157 L343 170 L201 191 Z" fill="#fff" stroke="#7d93a5" strokeWidth="1.5"/><path d="M205 179 L320 163" stroke="#3d596f" strokeWidth="2"/><path d="M207 184 L300 171" stroke="#8ba0b1" strokeWidth="1.5"/><path d="M210 188 L285 177" stroke="#8ba0b1" strokeWidth="1.5"/></g>}
-   </svg>
-   <span className={"hardware-led "+(printer.powered?"on":"")}>{printer.powered?"POWER ON":"POWER OFF"}</span>
-  </div>
+  <div className="hardware-illustration"><Printer3D printer={printer}/><span className={"hardware-led "+(printer.powered?"on":"")}>{printer.powered?"POWER ON":"POWER OFF"}</span><small className="rotate-hint">Drag printer to rotate · 3D view</small></div>
   <div className="hardware-actions">
    <div className="hardware-step"><span>01</span><div><b>Front access panel</b><small>{printer.frontOpen?"Open — ready to fit toner":"Closed"}</small></div><button onClick={()=>set({frontOpen:!printer.frontOpen,cover:!printer.frontOpen?false:!!printer.toner})}>{printer.frontOpen?"Close panel":"Open panel"}</button></div>
    <div className="hardware-step"><span>02</span><div><b>Toner cartridge</b><small>{printer.toner?"Installed":"Not installed"}</small></div><button disabled={!printer.frontOpen} onClick={()=>set({toner:!printer.toner})}>{printer.toner?"Remove toner":"Install toner"}</button></div>
    <div className="hardware-step"><span>03</span><div><b>Paper tray</b><small>{printer.trayOpen?"Tray extended":printer.paper?"Paper loaded":"Empty"}</small></div><button onClick={()=>set({trayOpen:!printer.trayOpen,paper:printer.trayOpen?printer.paper:false})}>{printer.trayOpen?"Close tray":"Open tray"}</button></div>
    <div className="hardware-step"><span>04</span><div><b>Load paper</b><small>{printer.paper?"Paper loaded correctly":"No paper in tray"}</small></div><button disabled={!printer.trayOpen} onClick={()=>set({paper:!printer.paper})}>{printer.paper?"Remove paper":"Load paper"}</button></div>
   </div>
-  <p className="hardware-tip">Complete the physical actions in order: open the access panel, fit the toner, close the panel, extend the tray, load paper and close the tray.</p>
+  <p className="hardware-tip">Drag the printer to inspect its shape. Complete the physical actions: open the access panel, fit toner, close the panel, extend the tray, load paper and close the tray.</p>
  </div>
 }
 
