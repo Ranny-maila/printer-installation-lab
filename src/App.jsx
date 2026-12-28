@@ -1,6 +1,6 @@
 import React,{useState,useEffect,useRef} from "react";
 import * as THREE from "three";
-import { canDetectPrinter, getInstallationChecks, isConnectionReady } from "./utils/printerWorkflow.js";
+import { canDetectPrinter, getCompatibleConnectionState, getInstallationChecks, isConnectionReady } from "./utils/printerWorkflow.js";
 import {Check,ClipboardList,Monitor,MousePointer2,Plug,Power,Printer,RotateCcw,Settings,ShieldCheck,Trash2,Usb,FileText,AlertTriangle,ZoomIn,ZoomOut,Maximize2,Save,FolderOpen,HardDrive,MessageCircle,Bot,Sparkles,Send,X} from "lucide-react";
 
 const catalog=[{type:"pc",name:"Computer",desc:"Windows workstation",icon:Monitor},{type:"printer",name:"Printer",desc:"USB laser printer",icon:Printer}];
@@ -170,7 +170,7 @@ export default function App(){
   if(used(first.id,fp.id)||used(d.id,p.id)){log("One of these ports is already occupied.");setPending(null);return}
   setLinks(old=>[...old,{id:uid(),a:first.id,b:d.id,portA:fp.id,portB:p.id,type:"usb"}]);log("USB cable connected: "+first.name+" "+fp.label+" ↔ "+d.name+" "+p.label+".");setPending(null);setTest(null);
  };
- const chooseModel=id=>{const m=models.find(x=>x.id===id);update(current.id,{modelId:id,modelName:m.model,driver:false,detected:false,queue:false});log("Printer model set to "+m.brand+" "+m.model+".")};
+ const chooseModel=id=>{const m=models.find(x=>x.id===id);const connection=getCompatibleConnectionState({connectionType:current.connectionType,networkConnected:!!current.networkConnected,modelConnections:m.connections||["usb"]});update(current.id,{modelId:id,modelName:m.model,...connection,driver:false,detected:false,queue:false,printed:false});log("Printer model set to "+m.brand+" "+m.model+(connection.connectionType?" · "+connection.connectionType.toUpperCase()+" connection retained": " · previous connection cleared because it is not supported")+".")};
  const installDriver=()=>{if(!printer){log("Select a printer model before installing its driver.");return}update(printer.id,{driver:true,detected:false,queue:false,printed:false});log(models.find(m=>m.id===printer.modelId).driver+" installed successfully from the Downloads setup wizard.")};
  const detect=()=>{const ready=canDetectPrinter({driverInstalled:!!printer?.driver,connectionReady,powered:!!printer?.powered});if(!ready){log("Windows cannot detect the printer yet. Keep the installed driver, connect the printer and switch it ON, then retry detection.");return}update(printer.id,{detected:true,printed:false});log("Windows detected "+printer.modelName+".")};
  const addQueue=()=>{if(!printer?.detected){log("Add the printer in Windows before configuring its print queue.");return}update(printer.id,{queue:true,printed:false});log("Printer added to Windows. Print queue is ready.")};
