@@ -329,3 +329,11 @@ body{margin:0;overflow:hidden}
 .win-test-sheet>b{padding-bottom:8px;border-bottom:2px solid #318d9c;color:#1f3d53;font-size:14px}
 .win-test-sheet>span{font-size:9px}
 .win-test-sheet>div{display:grid;place-items:center;min-height:64px;margin-top:6px;border:1px dashed #aebdc8;background:linear-gradient(110deg,#f0f5f8,#e8f1f5);color:#317f91;font-size:11px;font-weight:800;letter-spacing:2px}
+
+/* Physical output animation for a successful printer test page */
+.printed-sheet{transform-box:fill-box;transform-origin:center;animation:printerPaperEject 2.2s cubic-bezier(.2,.7,.25,1) both}
+@keyframes printerPaperEject{0%{transform:translate(-4px,32px) scale(.72);opacity:0}35%{opacity:1}72%{transform:translate(0,-9px) scale(1.04)}100%{transform:translate(0,-4px) scale(1);opacity:1}}
+.hardware-illustration:has(.printed-sheet)::after{content:"TEST PAGE PRINTED";position:absolute;right:12px;bottom:8px;padding:5px 8px;border-radius:4px;background:#e3f7ef;color:#137a57;font-size:8px;font-weight:800;letter-spacing:.7px;box-shadow:0 2px 7px #173c3020;animation:printedBadgeIn .35s ease-out both}
+.hardware-illustration{position:relative}
+@keyframes printedBadgeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.printed-sheet{animation:none}.hardware-illustration:has(.printed-sheet)::after{animation:none}}
