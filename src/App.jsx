@@ -57,13 +57,13 @@ function Printer3D({printer,usbConnected}){
   if(printer.trayOpen){const tray=box(2.25,.12,.85,trayMat,0,.18,1.55);tray.rotation.x=-.08;}
   if(printer.paper){box(1.9,.045,.72,paperMat,0,.28,1.52);}
   if(printer.printed){const sheet=box(1.65,.035,.68,paperMat,0,.53,1.36);sheet.rotation.x=-.15;box(1.1,.012,.018,mat("#6c879b"),0,.555,1.25);}
-  let raf=0,angle=0;
+  let raf=0,angle=drag.current.angle||0;
   const resize=()=>{const w=Math.max(root.clientWidth,240),h=Math.max(root.clientHeight,180);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
   resize();const observer=new ResizeObserver(resize);observer.observe(root);
-  const animate=()=>{raf=requestAnimationFrame(animate);if(!drag.current.active)angle+=(0-angle)*.018;body.rotation.y=angle;renderer.render(scene,camera)};animate();
-  const down=e=>{drag.current={active:true,x:e.clientX,y:e.clientY};root.setPointerCapture?.(e.pointerId)};
-  const move=e=>{if(!drag.current.active)return;angle+=(e.clientX-drag.current.x)*.012;body.rotation.x=Math.max(-.22,Math.min(.22,body.rotation.x+(e.clientY-drag.current.y)*.006));drag.current.x=e.clientX;drag.current.y=e.clientY};
-  const up=()=>{drag.current.active=false};
+  const animate=()=>{raf=requestAnimationFrame(animate);body.rotation.y=angle;renderer.render(scene,camera)};animate();
+  const down=e=>{drag.current={...drag.current,active:true,x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture?.(e.pointerId)};
+  const move=e=>{if(!drag.current.active)return;angle+=(e.clientX-drag.current.x)*.012;drag.current.angle=angle;body.rotation.x=Math.max(-.22,Math.min(.22,body.rotation.x+(e.clientY-drag.current.y)*.006));drag.current.x=e.clientX;drag.current.y=e.clientY};
+  const up=()=>{drag.current.active=false;drag.current.angle=angle};
   renderer.domElement.addEventListener("pointerdown",down);renderer.domElement.addEventListener("pointermove",move);renderer.domElement.addEventListener("pointerup",up);renderer.domElement.addEventListener("pointercancel",up);
   return()=>{cancelAnimationFrame(raf);observer.disconnect();renderer.dispose();renderer.domElement.removeEventListener("pointerdown",down);renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("pointerup",up);renderer.domElement.removeEventListener("pointercancel",up);root.removeChild(renderer.domElement);scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}})};
  },[printer.frontOpen,printer.toner,printer.trayOpen,printer.paper,printer.printed,printer.powered,usbConnected]);
