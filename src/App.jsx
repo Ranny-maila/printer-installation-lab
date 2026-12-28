@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Activity, Cable, Check, ChevronDown, CircleHelp, ClipboardList, Computer, Cpu, Download, EthernetPort, Monitor, MousePointer2, Network, Plug, Power, Printer, RotateCcw, Router, Settings, ShieldCheck, Terminal, Wifi, X } from "lucide-react";
+import { Activity, Cable, Check, ClipboardList, Cpu, Monitor, MousePointer2, Network, Plug, Power, Printer, RotateCcw, Settings, ShieldCheck, Terminal, Wifi } from "lucide-react";
 
 const CATALOG = [
   {type:"pc",name:"PC-PT",label:"Desktop PC",icon:"monitor",sub:"End device"},
