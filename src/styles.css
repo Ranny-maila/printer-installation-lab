@@ -241,3 +241,31 @@ body{margin:0;overflow:hidden}
 .sim-sidebar{display:none!important}
 .sim-main{width:100%;max-width:none;min-width:0;flex:1 1 100%;margin:0}
 @media(max-width:900px){.sim-main{width:100%;max-width:none;flex:1 1 100%}}
+
+/* Bottom dock: icon-only equipment and cable controls for clear visibility */
+.sim-left{align-items:stretch;gap:10px;min-height:112px;max-height:120px;padding:7px 0 8px}
+.sim-left>.sim-panel:first-child{flex:0 1 310px;min-width:220px}
+.sim-left>.sim-panel:nth-child(2){flex:0 1 230px;min-width:170px}
+.sim-left .icon-dock-heading{height:19px;min-height:19px;margin:0 0 5px;display:flex;align-items:center;justify-content:flex-start;color:#61778b}
+.sim-left .icon-dock-heading svg{width:16px;height:16px;color:#5a7b91}
+.sim-left .catalog-item.icon-only-item{display:inline-flex;position:relative;vertical-align:top;align-items:center;justify-content:center;width:76px;min-width:76px;height:76px;min-height:76px;margin:0 7px 0 0;padding:7px;border:1px solid #c5d0da;border-radius:8px;background:#fff;cursor:grab}
+.sim-left .catalog-item.icon-only-item:hover{border-color:#279e98;background:#f2fbfa;box-shadow:0 3px 10px #1b77741c}
+.sim-left .catalog-item.icon-only-item .catalog-icon{width:48px;height:48px;min-height:48px;margin:0;border-radius:9px;display:grid;place-items:center;background:#e9f0f5;color:#287e91}
+.sim-left .catalog-item.icon-only-item .catalog-icon svg{width:30px;height:30px}
+.sim-left .catalog-item.icon-only-item strong{position:absolute;right:4px;top:3px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#e9f4f2;color:#188a7c;font-size:13px;line-height:1}
+.sim-left .cable-choice.icon-only-cable{position:relative;display:inline-flex;align-items:center;justify-content:center;vertical-align:top;width:76px;height:76px;min-height:76px;margin:0 7px 0 0;padding:7px;border:1px solid #c5d0da;border-radius:8px;background:#fff;color:#31566f;cursor:pointer}
+.sim-left .cable-choice.icon-only-cable:hover{border-color:#279e98;background:#f2fbfa}
+.sim-left .cable-choice.icon-only-cable.chosen{background:#e6f5f1;border:1.5px solid #299c8b;box-shadow:inset 0 0 0 1px #299c8b22}
+.sim-left .cable-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:9px;background:#e9f0f5;color:#287e91}
+.sim-left .cable-choice.icon-only-cable:nth-of-type(3) .cable-icon{color:#b17ac8}
+.sim-left .cable-icon svg{width:30px;height:30px}
+.sim-left .cable-selected-check{position:absolute;right:4px;top:4px;color:#188a7c}
+.sim-left .connect-tip{display:none!important}
+@media(max-width:680px){
+ .sim-left{min-height:94px;max-height:100px;gap:5px}
+ .sim-left>.sim-panel:first-child{flex:0 1 55%;min-width:0}
+ .sim-left>.sim-panel:nth-child(2){flex:0 1 45%;min-width:0}
+ .sim-left .catalog-item.icon-only-item,.sim-left .cable-choice.icon-only-cable{width:57px;min-width:57px;height:62px;min-height:62px;margin-right:3px;padding:4px}
+ .sim-left .catalog-item.icon-only-item .catalog-icon,.sim-left .cable-icon{width:40px;height:40px}
+ .sim-left .catalog-item.icon-only-item .catalog-icon svg,.sim-left .cable-icon svg{width:25px;height:25px}
+}
